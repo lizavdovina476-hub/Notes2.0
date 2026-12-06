@@ -14,6 +14,7 @@ namespace ConsoleApp1
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            DatabaseHelper.InitializeDatabase();
             Application.Run(new Form1());
 
         }

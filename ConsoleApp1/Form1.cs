@@ -15,6 +15,7 @@ namespace ConsoleApp1
         public Form1()
         {
             InitializeComponent();
+            this.Load += Form1_Load;
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -34,13 +35,28 @@ namespace ConsoleApp1
 
         private void button1_Click(object sender, EventArgs e)
         {
-            
-            MainForm main = new MainForm();
-            main.Show();
-            
-            this.Hide();
+            string pin = textBox2.Text.Trim();
 
-          
+            if (string.IsNullOrEmpty(pin) || pin == "Введите PIN-код" || pin == "Неверный PIN-код")
+            {
+                textBox2.ForeColor = System.Drawing.Color.Gray;
+                textBox2.Text = "Введите PIN-код";
+                return;
+            }
+
+            int userId = DatabaseHelper.LoginUsers(pin);
+
+            if (userId != -1)
+            {
+                MainForm main = new MainForm();
+                main.Show();
+                this.Hide();
+            }
+            else
+            {
+                textBox2.ForeColor = System.Drawing.Color.Gray;
+                textBox2.Text = "Неверный PIN-код";
+            }
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -67,16 +83,61 @@ namespace ConsoleApp1
             btnPath.AddArc(0, button1.Height - btnRadius, btnRadius, btnRadius, 90, 90);
 
             button1.Region = new System.Drawing.Region(btnPath);
+
+            textBox2.Text = "Введите PIN-код";
+            textBox2.ForeColor = System.Drawing.Color.Gray;
+
+            textBox2.Enter += (s, ev) =>
+            {
+                if (textBox2.Text == "Введите PIN-код" || textBox2.Text == "Неверный PIN-код")
+                {
+                    textBox2.Text = "";
+                    textBox2.ForeColor = System.Drawing.Color.Black;
+                }
+            };
+
+
+            textBox2.Leave += (s, ev) => {
+                if (string.IsNullOrWhiteSpace(textBox2.Text))
+                {
+                    textBox2.Text = "Введите PIN-код";
+                    textBox2.ForeColor = System.Drawing.Color.Gray;
+                }
+            };
+
+            this.ActiveControl = panel1;
         }
 
         private void textBox2_TextChanged(object sender, EventArgs e)
         {
-
+           
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void bthRegister_Click(object sender, EventArgs e)
+        {
+            string pin = textBox2.Text;
+
+            if (pin == "Введите PIN-код" || string.IsNullOrWhiteSpace(pin))
+            {
+                MessageBox.Show("Введите ПИН-код!");
+                return;
+            }
+
+            bool success = DatabaseHelper.RegisterUsers(pin);
+
+            if (success)
+            {
+                MessageBox.Show("Вы успешно зарегистрированы! Теперь нажмите 'Войти'.");
+            }
+            else
+            {
+                MessageBox.Show("Этот ПИН-код уже занят! Попробуйте другой.");
+            }
         }
     }
 }
