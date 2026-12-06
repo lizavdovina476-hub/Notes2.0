@@ -45,9 +45,10 @@
             this.panel1.Controls.Add(this.button1);
             this.panel1.Controls.Add(this.textBox2);
             this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(196, 67);
+            this.panel1.Location = new System.Drawing.Point(261, 82);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(646, 464);
+            this.panel1.Size = new System.Drawing.Size(861, 571);
             this.panel1.TabIndex = 0;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
@@ -58,9 +59,10 @@
             this.bthRegister.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.bthRegister.Font = new System.Drawing.Font("Georgia", 9.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.bthRegister.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.bthRegister.Location = new System.Drawing.Point(157, 356);
+            this.bthRegister.Location = new System.Drawing.Point(209, 438);
+            this.bthRegister.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.bthRegister.Name = "bthRegister";
-            this.bthRegister.Size = new System.Drawing.Size(327, 27);
+            this.bthRegister.Size = new System.Drawing.Size(436, 33);
             this.bthRegister.TabIndex = 4;
             this.bthRegister.Text = "Зарегистрироваться";
             this.bthRegister.UseVisualStyleBackColor = false;
@@ -76,10 +78,10 @@
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Palatino Linotype", 19.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(157, 232);
-            this.button1.Margin = new System.Windows.Forms.Padding(50, 30, 50, 0);
+            this.button1.Location = new System.Drawing.Point(206, 286);
+            this.button1.Margin = new System.Windows.Forms.Padding(67, 37, 67, 0);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(329, 44);
+            this.button1.Size = new System.Drawing.Size(439, 54);
             this.button1.TabIndex = 3;
             this.button1.Text = "Войти";
             this.button1.UseVisualStyleBackColor = false;
@@ -92,10 +94,10 @@
             this.textBox2.BackColor = System.Drawing.Color.WhiteSmoke;
             this.textBox2.Font = new System.Drawing.Font("Georgia", 16.125F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.textBox2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.textBox2.Location = new System.Drawing.Point(157, 170);
-            this.textBox2.Margin = new System.Windows.Forms.Padding(50, 10, 50, 0);
+            this.textBox2.Location = new System.Drawing.Point(209, 209);
+            this.textBox2.Margin = new System.Windows.Forms.Padding(67, 12, 67, 0);
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(329, 32);
+            this.textBox2.Size = new System.Drawing.Size(437, 38);
             this.textBox2.TabIndex = 2;
             this.textBox2.Text = "Введите PIN-код";
             this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
@@ -105,24 +107,25 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Georgia", 25.875F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.label1.Location = new System.Drawing.Point(176, 74);
-            this.label1.Margin = new System.Windows.Forms.Padding(50, 40, 0, 0);
+            this.label1.Location = new System.Drawing.Point(235, 91);
+            this.label1.Margin = new System.Windows.Forms.Padding(67, 49, 0, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(306, 41);
+            this.label1.Size = new System.Drawing.Size(380, 51);
             this.label1.TabIndex = 0;
             this.label1.Text = "Вход в дневник";
             this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1093, 617);
+            this.ClientSize = new System.Drawing.Size(1457, 759);
             this.Controls.Add(this.panel1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MinimumSize = new System.Drawing.Size(727, 461);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.MinimumSize = new System.Drawing.Size(963, 557);
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Вход в дневник";

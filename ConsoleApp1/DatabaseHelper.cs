@@ -86,7 +86,24 @@ namespace ConsoleApp1
                 }
             }
         }
-
+        public static void UpdateNote(int noteId, string title, string content)
+        {
+            using (var connection = new SQLiteConnection(connectionString))
+            {
+                connection.Open();
+                string query = @"UPDATE Notes 
+                                 SET Title = @title, Content = @content, UpdatedAt = @date 
+                                 WHERE Id = @id";
+                using (var command = new SQLiteCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@title", title);
+                    command.Parameters.AddWithValue("@content", content);
+                    command.Parameters.AddWithValue("@date", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                    command.Parameters.AddWithValue("@id", noteId);
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
         public static List<string[]> GetNotes(int userId)
         {
             var notesList = new List<string[]>();
