@@ -48,7 +48,7 @@ namespace ConsoleApp1
 
             if (userId != -1)
             {
-                MainForm main = new MainForm();
+                MainForm main = new MainForm(userId);
                 main.Show();
                 this.Hide();
             }

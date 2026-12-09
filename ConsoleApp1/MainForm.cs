@@ -16,10 +16,12 @@ namespace ConsoleApp1
     public partial class MainForm : Form
     {
         private int? currentNoteId = null;
-        public MainForm()
+        private int currentUserId = 1;
+        public MainForm(int userId =1)
         {
 
             InitializeComponent();
+            currentUserId = userId;
 
             this.Text = "Мой Дневник";
             this.BackColor = System.Drawing.Color.Linen;
@@ -55,6 +57,7 @@ namespace ConsoleApp1
             this.button4 = new System.Windows.Forms.Button();
             this.textBoxSearch = new System.Windows.Forms.TextBox();
             this.btnFavorite = new System.Windows.Forms.Button();
+            this.buttonExit = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // listBox1
@@ -239,11 +242,25 @@ namespace ConsoleApp1
             this.btnFavorite.UseVisualStyleBackColor = false;
             this.btnFavorite.Click += new System.EventHandler(this.btnFavorite_Click);
             // 
+            // buttonExit
+            // 
+            this.buttonExit.BackColor = System.Drawing.Color.IndianRed;
+            this.buttonExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonExit.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.buttonExit.Location = new System.Drawing.Point(13, 13);
+            this.buttonExit.Name = "buttonExit";
+            this.buttonExit.Size = new System.Drawing.Size(75, 23);
+            this.buttonExit.TabIndex = 11;
+            this.buttonExit.Text = "Выйти";
+            this.buttonExit.UseVisualStyleBackColor = false;
+            this.buttonExit.Click += new System.EventHandler(this.buttonExit_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.Linen;
+            this.BackColor = System.Drawing.Color.Moccasin;
             this.ClientSize = new System.Drawing.Size(1085, 661);
+            this.Controls.Add(this.buttonExit);
             this.Controls.Add(this.btnFavorite);
             this.Controls.Add(this.textBoxSearch);
             this.Controls.Add(this.button4);
@@ -301,7 +318,7 @@ namespace ConsoleApp1
 
             if (currentNoteId == null)
             {
-                DatabaseHelper.SaveNote(1, title, content);
+                DatabaseHelper.SaveNote(currentUserId, title, content);
                 MessageBox.Show("Запись сохранена!");
             }
             else
@@ -358,7 +375,7 @@ namespace ConsoleApp1
                     currentNoteId = Convert.ToInt32(parts[1]);
                     textBox1.Text = parts[0];
 
-                    var notes = DatabaseHelper.GetNotes(1);
+                    var notes = DatabaseHelper.GetNotes(currentUserId);
                     foreach (var note in notes)
                     {
                         if (note[0] == currentNoteId.ToString())
@@ -418,6 +435,14 @@ namespace ConsoleApp1
             pathFav.AddArc(btnFavorite.Width - radiusFav, btnFavorite.Height - radiusFav, radiusFav, radiusFav, 0, 90);
             pathFav.AddArc(0, btnFavorite.Height - radiusFav, radiusFav, radiusFav, 90, 90);
             btnFavorite.Region = new System.Drawing.Region(pathFav);
+
+            System.Drawing.Drawing2D.GraphicsPath pathExit = new System.Drawing.Drawing2D.GraphicsPath();
+            int radiusExit = 15;
+            pathExit.AddArc(0, 0, radiusExit, radiusExit, 180, 90);
+            pathExit.AddArc(buttonExit.Width - radiusExit, 0, radiusExit, radiusExit, 270, 90);
+            pathExit.AddArc(buttonExit.Width - radiusExit, buttonExit.Height - radiusExit, radiusExit, radiusExit, 0, 90);
+            pathExit.AddArc(0, buttonExit.Height - radiusExit, radiusExit, radiusExit, 90, 90);
+            buttonExit.Region = new System.Drawing.Region(pathExit);
 
             textBoxSearch.Text = "Поиск";
             textBoxSearch.ForeColor = System.Drawing.Color.Gray;
@@ -510,7 +535,7 @@ namespace ConsoleApp1
         private void LoadNotes()
         {
             listBox1.Items.Clear();
-            var notes = DatabaseHelper.GetNotes(1); 
+            var notes = DatabaseHelper.GetNotes(currentUserId); 
 
             foreach (var note in notes)
             {
@@ -554,6 +579,13 @@ namespace ConsoleApp1
                     }
                 }
             }
+        }
+
+        private void buttonExit_Click(object sender, EventArgs e)
+        {
+            Form1 loginForm = new Form1();
+            loginForm.Show();
+            this.Close();
         }
     }
 }

@@ -14,5 +14,6 @@ namespace ConsoleApp1
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.TextBox textBoxSearch;
         private System.Windows.Forms.Button btnFavorite;
+        private System.Windows.Forms.Button buttonExit;
     }
 }
