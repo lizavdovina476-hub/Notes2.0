@@ -15,6 +15,7 @@ namespace ConsoleApp1
         public Form1()
         {
             InitializeComponent();
+            this.WindowState = FormWindowState.Maximized;
             this.Load += Form1_Load;
         }
 

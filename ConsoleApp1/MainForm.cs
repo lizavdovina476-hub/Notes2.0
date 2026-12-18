@@ -21,6 +21,7 @@ namespace ConsoleApp1
         {
 
             InitializeComponent();
+            this.WindowState = FormWindowState.Maximized;
             currentUserId = userId;
 
             this.Text = "Мой Дневник";
